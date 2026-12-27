@@ -7,7 +7,7 @@
   --text: #f1f2f4;
   --soft: #c3c8d1;
   --muted: #a3a9b5;
-  --brand: #605dff;
+  --warning: #fcb700;
   --mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 
@@ -27,10 +27,9 @@ section { scroll-margin-top: 24px; }
 main > section + section { padding-top: 108px; }
 h2 { font-size: 28px; font-weight: 800; line-height: 1.25; letter-spacing: -0.015em; }
 
-.button { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 12px; background: var(--brand); color: #fff; font-weight: 800; text-decoration: none; }
-.button:hover { color: #fff; filter: brightness(1.15); }
+.button { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 0; border-radius: 12px; background: var(--warning); color: #1c1200; font: inherit; font-weight: 800; white-space: nowrap; cursor: not-allowed; opacity: 0.7; }
 
-.top { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 20px; padding-bottom: 20px; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; padding-bottom: 20px; }
 .brand { display: flex; align-items: center; gap: 10px; min-height: 48px; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; text-decoration: none; }
 .top nav { display: flex; align-items: center; gap: 28px; font-size: 15px; font-weight: 700; }
 .top nav a { text-decoration: none; }
