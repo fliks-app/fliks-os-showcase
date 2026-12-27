@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="{{lang}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{t.title}}</title>
+    <meta name="description" content="{{t.description}}" />
+    <meta name="theme-color" content="#0d0f13" />
+    <link rel="canonical" href="{{url}}" />
+    <link rel="alternate" hreflang="en" href="{{site}}" />
+    <link rel="alternate" hreflang="fr" href="{{site}}fr/" />
+    <link rel="alternate" hreflang="x-default" href="{{site}}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="fliksOS" />
+    <meta property="og:title" content="{{t.title}}" />
+    <meta property="og:description" content="{{t.description}}" />
+    <meta property="og:url" content="{{url}}" />
+    <meta property="og:image" content="{{site}}img/share-card.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="{{root}}favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="{{root}}favicon-32.png" />
+    <link rel="apple-touch-icon" href="{{root}}apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600;700;800&display=swap" />
+    <link rel="stylesheet" href="{{root}}style.css" />
+    <script>
+      // First visit in a French browser: the French page. A language picked by hand is kept.
+      try {
+        const kept = localStorage.getItem('lang');
+        if (document.documentElement.lang === 'en' && (kept ?? navigator.language).startsWith('fr')) location.replace('fr/' + location.hash);
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <header class="wrap top">
+      <a class="brand" href="#top"><img src="{{root}}img/fliks-icon.svg" alt="" width="34" height="34" />fliksOS</a>
+      <nav aria-label="{{t.nav}}">
+        <a class="wide" href="#devices">{{t.devices}}</a>
+        <a class="wide" href="#apps">{{t.appsNav}}</a>
+        <a class="wide" href="#features">{{t.features}}</a>
+        <a class="wide" href="#install">{{t.install}}</a>
+        <a class="wide" href="https://github.com/fliks-app/fliks-os">GitHub</a>
+        <a class="button" href="https://github.com/fliks-app/fliks-os/releases">{{t.download}}</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="wrap hero">
+        <div class="intro">
+          <h1>fliksOS</h1>
+          <p class="lead">{{t.lead}}</p>
+          <p class="actions">
+            <a class="button" href="https://github.com/fliks-app/fliks-os/releases">{{t.downloadImage}}</a>
+            <a class="more" href="#install">{{t.seeInstall}}</a>
+          </p>
+        </div>
+        <div class="stage picker">
+          <div class="tv">
+              <div class="scene" data-for="home">
+                <img class="glow" src="{{root}}img/{{lang}}/home.webp" alt="" />
+                <img class="screen" src="{{root}}img/{{lang}}/home.webp" alt="{{t.homeAlt}}" width="1600" height="900" />
+              </div>
+              <div class="scene" data-for="films">
+                <img class="glow" src="{{root}}img/{{lang}}/films.webp" alt="" />
+                <img class="screen" src="{{root}}img/{{lang}}/films.webp" alt="{{t.filmsAlt}}" width="1600" height="900" />
+              </div>
+              <div class="scene" data-for="player">
+                <img class="glow" src="{{root}}img/{{lang}}/player.webp" alt="" />
+                <img class="screen" src="{{root}}img/{{lang}}/player.webp" alt="{{t.playerAlt}}" width="1600" height="900" />
+              </div>
+          </div>
+          <div class="stand"></div>
+          <fieldset class="tabs">
+            <legend>{{t.screens}}</legend>
+            <label><input type="radio" name="screen" value="home" checked />{{t.home}}</label>
+            <label><input type="radio" name="screen" value="films" />{{t.films}}</label>
+            <label><input type="radio" name="screen" value="player" />{{t.player}}</label>
+          </fieldset>
+        </div>
+      </section>
+
+      <section class="wrap" id="devices">
+        <h2>{{t.devices}}</h2>
+        <ul class="devices">
+          <li><strong>Raspberry Pi</strong><span>{{t.piModels}}</span></li>
+          <li><strong>{{t.pc}}</strong><span>{{t.pcModels}}</span><em>{{t.soon}}</em></li>
+        </ul>
+      </section>
+
+      <section class="wrap apps" id="apps">
+        <div>
+          <h2>{{t.apps}}</h2>
+          <p>{{t.appsText}}</p>
+          <p class="small">{{t.appsTvs}}</p>
+        </div>
+        <img class="screen" src="{{root}}img/{{lang}}/apps.webp" alt="{{t.appsAlt}}" width="1600" height="900" loading="lazy" />
+      </section>
+
+      <section class="wrap" id="features">
+        <h2>{{t.features}}</h2>
+        <ul class="features">
+          <li><strong>{{t.hdr}}</strong><span>{{t.hdrText}}</span></li>
+          <li><strong>{{t.remote}}</strong><span>{{t.remoteText}}</span></li>
+          <li><strong>{{t.phone}}</strong><span>{{t.phoneText}}</span></li>
+          <li><strong>{{t.server}}</strong><span>{{t.serverText}}</span></li>
+          <li><strong>{{t.music}}</strong><span>{{t.musicText}}</span></li>
+          <li><strong>{{t.sound}}</strong><span>{{t.soundText}}</span></li>
+          <li><strong>{{t.accounts}}</strong><span>{{t.accountsText}}</span></li>
+          <li><strong>{{t.updates}}</strong><span>{{t.updatesText}}</span></li>
+        </ul>
+      </section>
+
+      <section class="wrap" id="install">
+        <h2>{{t.install}}</h2>
+        <div class="install">
+          <ol class="steps">
+            <li><div><strong>{{t.step1}}</strong><span>{{t.step1Text}}</span></div></li>
+            <li><div><strong>{{t.step2}}</strong><span>{{t.step2Text}}</span></div></li>
+            <li><div><strong>{{t.step3}}</strong><span>{{t.step3Text}}</span></div></li>
+          </ol>
+          <div class="tool picker">
+            <fieldset class="tabs">
+              <legend>{{t.tool}}</legend>
+              <label><input type="radio" name="tool" value="imager" checked />Raspberry Pi Imager</label>
+              <label><input type="radio" name="tool" value="etcher" />balenaEtcher</label>
+              <label><input type="radio" name="tool" value="terminal" />{{t.terminal}}</label>
+            </fieldset>
+            <ol class="panel" data-for="imager">
+              <li>{{t.imager1}}</li>
+              <li>{{t.imager2}}</li>
+              <li>{{t.imager3}}</li>
+            </ol>
+            <ol class="panel" data-for="etcher">
+              <li>{{t.etcher1}}</li>
+              <li>{{t.etcher2}}</li>
+              <li>{{t.etcher3}}</li>
+            </ol>
+            <pre class="panel" data-for="terminal" tabindex="0"><span>{{t.terminalNote}}</span>
+xzcat fliks-os-rpi-sdcard.img.xz | \
+  sudo dd of=/dev/sdX bs=4M conv=fsync status=progress</pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>{{t.credits}}</span>
+        <nav>
+          <a href="{{otherHref}}" hreflang="{{other}}" lang="{{other}}" onclick="try{localStorage.setItem('lang','{{other}}')}catch{}">{{otherName}}</a>
+          <a href="https://fliks.media">fliks.media</a>
+          <a href="https://docs.fliks.media">{{t.docs}}</a>
+          <a href="https://github.com/fliks-app/fliks-os">GitHub</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
