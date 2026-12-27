@@ -67,7 +67,6 @@ h1 { font-size: clamp(44px, 4.6vw, 66px); font-weight: 800; line-height: 1.1; le
 .devices li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 26px 28px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); }
 .devices strong { font-size: 20px; }
 .devices span { font-size: 17px; color: var(--muted); }
-.devices em { margin-left: auto; padding: 2px 12px; border-radius: 14px; background: #262d36; color: var(--soft); font-size: 14px; font-style: normal; font-weight: 700; }
 
 .apps { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.85fr); align-items: center; gap: 36px 64px; }
 .apps p { margin-top: 14px; font-size: 17px; color: var(--soft); }
