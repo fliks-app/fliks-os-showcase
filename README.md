@@ -1,6 +1,6 @@
 # fliksOS showcase
 
-The website of [fliksOS](https://github.com/fliks-app/fliks-os), the Fliks TV system. One static page, in English
+The website of [fliksOS](https://github.com/fliks-app/fliks-os), the Fliks TV system: [os.fliks.media](https://os.fliks.media/). One static page, in English
 (`/`) and French (`/fr/`), without dependencies.
 
 ```bash
@@ -13,4 +13,4 @@ python3 -m http.server -d dist 4300
 - Screenshots: `public/img/<language>/`, 1600x900.
 - Address of the site, for link previews and search engines: `SITE_URL`, whose default is in `build.mjs`.
 
-Pushing to `main` deploys to GitHub Pages, once the repository is public.
+Pushing to `main` deploys to GitHub Pages.

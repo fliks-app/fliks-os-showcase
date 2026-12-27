@@ -1,7 +1,7 @@
 // Fills src/index.html with each language's texts: English at the root, French in fr/.
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
-const site = process.env.SITE_URL ?? 'https://fliks-app.github.io/fliks-os-showcase/';
+const site = process.env.SITE_URL ?? 'https://os.fliks.media/';
 const read = (file) => readFileSync(new URL(`src/${file}`, import.meta.url), 'utf8');
 const escape = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
